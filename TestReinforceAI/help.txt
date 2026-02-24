@@ -1,0 +1,23 @@
+start python main_app.py
+
+Fixed: DQN Shape Mismatch Error
+Root Cause: The observation space was misconfigured:
+
+Defined: 16 features per bar × 20 bars = 320 dimensions
+Actual: 15 features per bar × 20 bars = 300 dimensions
+Fix: Updated trading_env.py line 74 from 16 * to 15 * to match the actual feature count.
+
+Saving the model every 100 steps. 
+
+ATR-Based SL/TP - Implementation Plan
+New Action Space (7 actions instead of 3):
+
+Action	Type	SL	TP
+0	HOLD	-	-
+1	BUY_TIGHT	1.0×ATR	1.5×ATR
+2	BUY_NORMAL	1.5×ATR	3.0×ATR
+3	BUY_WIDE	2.0×ATR	4.0×ATR
+4	SELL_TIGHT	1.0×ATR	1.5×ATR
+5	SELL_NORMAL	1.5×ATR	3.0×ATR
+6	SELL_WIDE	2.0×ATR	4.0×ATR
+The AI will learn which SL/TP level works best for different market conditions!

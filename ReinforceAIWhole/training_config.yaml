@@ -1,0 +1,49 @@
+# DQN Training Configuration
+# --------------------------
+
+# Training parameters
+training:
+  epochs: 10                    # Number of passes over all stocks
+  batch_size: 64                # Experience replay batch size
+  learning_rate: 0.0001         # Adam optimizer learning rate
+  gamma: 0.99                   # Discount factor
+  epsilon_start: 1.0            # Initial exploration rate
+  epsilon_end: 0.01             # Final exploration rate
+  epsilon_decay: 0.9995         # Epsilon decay per step
+  target_update_freq: 100       # Steps between target network updates
+  
+# Buffer settings
+buffer:
+  size: 100000                  # Replay buffer capacity
+  min_samples: 1000             # Minimum samples before training starts
+
+# Model settings
+model:
+  hidden_layers: [256, 128, 64] # Neural network architecture
+  save_interval: 100000       # Steps between model saves
+  save_path: "models/"          # Directory to save models
+
+# Data settings
+data:
+  stocks_dir: "../Stocks"       # Path to stocks folder
+  lookback_window: 20           # Bars of history for observation
+  num_workers: 8                # Threads for data loading
+  validation_split: 0.1         # Fraction of stocks for validation
+
+# Trading parameters
+trading:
+  initial_capital: 100000       # Starting capital
+  max_risk_per_trade: 0.02      # 2% risk per trade
+  commission_rate: 0.0003       # 0.03% commission
+  slippage_rate: 0.0001         # 0.01% slippage
+
+# Device settings
+device:
+  use_gpu: true                 # Use CUDA if available
+  mixed_precision: false        # FP16 training (faster on newer GPUs)
+
+# Logging
+logging:
+  log_interval: 100             # Steps between log updates
+  tensorboard: false            # Enable TensorBoard logging
+  log_file: "training.log"      # Log file name

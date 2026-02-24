@@ -1,0 +1,21 @@
+# RL Trading System Requirements
+
+# Core
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Deep Learning
+torch>=2.0.0
+
+# Reinforcement Learning
+gymnasium>=0.29.0
+
+# Charting
+matplotlib>=3.8.0
+mplfinance>=0.12.10b0
+
+# GUI (TkInter is built-in, but need Pillow for some image operations)
+Pillow>=10.0.0
+
+# Development
+python-dateutil>=2.8.0

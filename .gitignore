@@ -1,0 +1,59 @@
+# ============================================
+# TradeAI - Git Ignore Configuration
+# ============================================
+
+# === Data Directories (large datasets) ===
+Stocks/
+Options/
+StockDash/
+
+# === Specific Notebooks ===
+notebooks/04_strategy_backtesting.ipynb
+notebooks/05_parameter_optimization.ipynb
+
+# === Python Cache ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# === Virtual Environments ===
+venv/
+env/
+.env/
+.venv/
+
+# === Jupyter Notebook Checkpoints ===
+.ipynb_checkpoints/
+
+# === Model Weights & Checkpoints ===
+*.pt
+*.pth
+*.onnx
+*.h5
+
+# === Training Logs ===
+*.log
+training_log.txt
+
+# === IDE / Editor ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === OS Generated Files ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Distribution / Build ===
+dist/
+build/
+*.egg-info/
+*.egg
+
+# === Miscellaneous ===
+*.csv
+outputs/

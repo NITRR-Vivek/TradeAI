@@ -1,0 +1,2 @@
+cd D:\00-trading-journey\TradeAI\ReinforceAIWhole
+python train.py --epochs 1

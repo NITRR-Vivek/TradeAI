@@ -1,0 +1,323 @@
+# Trading Framework Configuration
+from pathlib import Path
+
+# === Base Paths ===
+BASE_DIR = Path(__file__).parent.parent
+DATA_DIR = BASE_DIR / "Stocks"
+OUTPUT_DIR = BASE_DIR / "outputs"
+REPORTS_DIR = OUTPUT_DIR / "reports"
+CHARTS_DIR = OUTPUT_DIR / "charts"
+BACKTESTS_DIR = OUTPUT_DIR / "backtests"
+
+# === Data Settings ===
+DATA_SETTINGS = {
+    "date_column": "date",
+    "ohlcv_columns": ["open", "high", "low", "close", "volume"],
+    "timezone": "Asia/Kolkata",
+    "market_open": "09:15",
+    "market_close": "15:30",
+    "interval_minutes": 3,
+}
+
+# === Stock Classifications ===
+STOCK_CATEGORIES = {
+    "market_cap": {
+        "large_cap": [
+            "RELIANCE", "TCS", "HDFCBANK", "INFY", "ICICIBANK", "HINDUNILVR", "ITC", "SBIN",
+            "BHARTIARTL", "BAJFINANCE", "KOTAKBANK", "LT", "HCLTECH", "AXISBANK", "ASIANPAINT",
+            "MARUTI", "SUNPHARMA", "TITAN", "ULTRACEMCO", "WIPRO", "ONGC", "NESTLEIND",
+            "POWERGRID", "TATASTEEL", "NTPC", "M_M", "GRASIM", "JSWSTEEL", "ADANIENT",
+            "HDFCLIFE", "LTIM", "ADANIPORTS", "TATAMOTORS", "BAJAJ-AUTO", "COALINDIA",
+            "SBILIFE", "DIVISLAB", "DRREDDY", "CIPLA", "BPCL", "BRITANNIA", "EICHERMOT",
+            "INDUSINDBK", "TATACONSUM", "HEROMOTOCO", "APOLLOHOSP", "HINDALCO", "UPL", 
+            "TECHM", "ADANIGREEN", "ADANITRANS", "ATGL", "AVE"
+        ],
+        "mid_cap": [
+            "ABBOTINDIA", "ACC", "AMBUJACEM", "ASHOKLEY", "AUBANK", "AUROPHARMA", "BALKRISIND", 
+            "BANDHANBNK", "BANKBARODA", "BEL", "BHEL", "BIOCON", "BOSCHLTD", "CANBK", "CHOLAFIN", 
+            "COFORGE", "COLPAL", "CONCOR", "CUMMINSIND", "DALBHARAT", "DEEPAKNTR", "DLF", 
+            "EMMAMME", "FEDERALBNK", "GODREJCP", "GODREJPROP", "HAL", "HAVELLS", "HDFCAMC", 
+            "ICICIGI", "ICICIPRULI", "IDFCFIRSTB", "IGL", "INDHOTEL", "INDIANB", "INDIGO", 
+            "IPCALAB", "IRCTC", "JINDALSTEL", "JUBLFOOD", "L_TFH", "LICHSGFIN", "LUPIN", 
+            "M_MFIN", "MARICO", "MFSL", "MOTHERSON", "MPHASIS", "MRF", "MUTHOOTFIN", 
+            "NAUKRI", "NAVINFLUOR", "NMDC", "OBEROIRLTY", "OFSS", "PAGEIND", "PETRONET", "PFC", 
+            "PIIND", "PNB", "POLYCAB", "POONAWALLA", "RECLTD", "SBICARD", "SCHAEFFLER", "SRF", 
+            "STARHEALTH", "SUMICHEM", "SUNDARAM", "SUPREMEIND", "TATACHEM", "TATACOMM", 
+            "TATAELXSI", "TATAINVEST", "TATAPOWER", "TORNTPHARM", "TORNTPOWER", "TRENT", 
+            "TVSMOTOR", "UBL", "UNIONBANK", "MCDOWELL-N", "VBL", "VEDL", "VOLTAS", "WHIRLPOOL", 
+            "YESBANK", "ZEEL", "ZYDUSLIFE", "ABCAPITAL", "ABFRL", "AJANTPHARM", "ALKEM", "ASTRAL", 
+            "ATUL", "BATAINDIA", "BAYERCROP", "BERGEPAINT", "BHARATFORG", "CANFINHOME", 
+            "CASTROLIND", "CENTURYTEX", "CESC", "CGPOWER", "CHAMBLFERT", "CITYUNION", "CUB", 
+            "CROMPTON", "DELTACORP", "DEVYANI", "DIXON", "ESCORTS", "EXIDEIND", "FORTIS", 
+            "GMRINFRA", "GNFC", "GPPL", "GSPL", "GUJGASLTD", "HAPPSTMNDS", "HINDCOPPER", 
+            "HINDPETRO", "HONAUT", "HUDCO", "IDBI", "IEX", "IOB", "IRFC", "JKCEMENT", "JKPAPER", 
+            "JSL", "KPITTECH", "LALPATHLAB", "LAURUSLABS", "LICL", "LICI", "MAHABANK", 
+            "MANAPPURAM", "MAXHEALTH", "MCX", "METROPOLIS", "MGL", "NAM-INDIA", "NATIONALUM", 
+            "NAVNETEDUL", "NBCC", "NH", "NHPC", "NLCINDIA", "NOCIL", "OIL", "PAYTM", "PBFINTECH", 
+            "PEL", "PERSISTENT", "PHOENIXLTD", "POLICYBZR", "PRESTIGE", "RBLBANK", "RVNL", 
+            "SAIL", "SJVN", "SKFINDIA", "SONACOMS", "SUNTV", "SYNGENE", "TANLA", "TATASTEEL", 
+            "TBZ", "THERMAX", "TIINDIA", "TRIDENT", "TTKPRESTIG", "VGUARD", "VIPIND", "ZOMATO"
+        ],
+        "small_cap": [
+            "20MICRONS", "21STCENMGM", "3IINFOLTD", "3MINDIA", "3PLAND", "5PAISA", "63MOONS", 
+            "A2ZINFRA", "AAKASH", "AAREYDRUGS", "AARTIDRUGS", "AARTISURF", "AARVEEDEN", "AARVI", 
+            "AAVAS", "ABAN", "ABSLAMC", "ACE", "ADFFOODS", "ADSL", "ADVANIHOTR", "ADVENZYMES", 
+            "AFFLE", "AGARIND", "AGI", "AGRITECH", "AGROPHOS", "AGSTRA", "AHLUCONT", "AIAENG", 
+            "AIRAN", "AIROLAM", "AJMERA", "AJOONI", "AJRINFRA", "AKASH", "AKSHAR", "AKSHARCHEM", 
+            "AKSHOPTFBR", "AKZOINDIA", "ALANKIT", "ALBERTDAVD", "ALEMBICLTD", "ALICON", "ALKALI", 
+            "ALKYLAMINE", "ALLCARGO", "ALLSEC", "ALMONDZ", "ALPA", "ALPSINDUS", "AMBIKCO", 
+            "AMIORG", "AMJLAND", "AMRUTANJAN", "ANANTRAJ", "ANDREWYU", "ANKITMETAL", "ANMOL", 
+            "ANSALHSG", "ANTGRAPHIC", "ANUP", "ANURAS", "APARINDS", "APCL", "APEX", "APLAPOLLO", 
+            "APLLTD", "APOLLO", "APOLLOPIPE", "APOLSINHOT", "APTECHT", "APTUS", "ARCHIDPLY", 
+            "ARCHIES", "ARVIND", "ARVINDFASN", "ARVSMART", "ASAL", "ASALCBR", "ASHIMASYN", 
+            "ASIANHOTNR", "ASIANTILES", "ASPINWALL", "ASTEC", "ASTERDM", "ASTRAMICRO", "ASTRON", 
+            "ATFL", "ATLANTA", "ATULAUTO", "AURIONPRO", "AUSOMENT", "AUTOAXLES", "AUTOIND", 
+            "AVANTIFEED", "AVTNPL", "AWL", "AXISCADES", "AXITA", "BAJAJCON", "BAJAJHCARE", 
+            "BAJAJHIND", "BAJAJHLDNG", "BALAJITELE", "BALAMINES", "BALMLAWRIE", "BALPHARMA", 
+            "BALRAMCHIN", "BANARISUG", "BANKA", "BASF", "BBOX", "BBTC", "BCG", "BCP", "BDL", 
+            "BEARDSELL", "BECTORFOOD", "BEPL", "BESTAGRO", "BGRENERGY", "BHAGCHEM", "BHAGYANGR", 
+            "BHARATRAS", "BIL", "BIOFILCHEM", "BIRLACABLE", "BIRLACORPN", "BLBLIMITED", "BLS", 
+            "BODALCHEM", "BOMDYEING", "BOROLTD", "BORORENEW", "BPL", "BRNL", "BSL", "CAPACITE", 
+            "CAPLIPOINT", "CAPTRUST", "CARBORUNIV", "CAREERP", "CARERATING", "CARTRADE", "CCL", 
+            "CDSL", "CELEBRITY", "CENTENKA", "CENTRUM", "CENTUM", "CENTURYPLY", "CERA", "CEREBRAINT", 
+            "CGCL", "CHALET", "CHEMBOND", "CHEMCON", "CHEMFAB", "CHEMPLASTS", "CHENNPETRO", 
+            "CHOICEIN", "CHOLAHLDNG", "CINELINE", "CINEVISTA", "CLEDUCATE", "CMICABLES", 
+            "COASTCORP", "COFFEEDAY", "COMPINFO", "CONFIPET", "CONSUMBEES", "CONTROLPR", 
+            "CORALFINAC", "CORDSCABLE", "COROMANDEL", "COUNCODOS", "CREATIVE", "CREST", "CRISIL", 
+            "CSLFINANCE", "CUBEXTUB", "CYBERMEDIA", "CYIENT", "DAMODARIND", "DANGEE", "DATAMATICS", 
+            "DATAPATTNS", "DBCORP", "DBL", "DBREALTY", "DBSTOCKBRO", "DCAL", "DCM", "DCMNVL", 
+            "DCMSRIND", "DEEPAKFERT", "DEEPINDS", "DELPHIFX", "DELTAMAGNT", "DEVIT", "DGCONTENT", 
+            "DHANI", "DHARAMSI", "DHRUV", "DIAMONDYD", "DIGISPICE", "DIL", "DISHTV", "DIXON", 
+            "DLINKINDIA", "DTIL", "DWARKESH", "DYNPRO", "EIFFL", "EIHOTEL", "ELDEHSG", "ELECTHERM", 
+            "EMKAY", "ENDURANCE", "ENIL", "EQUITAS", "ESABINDIA", "ESSENTIA", "EUROTEXIND", "EXCEL", 
+            "EXPLEOSOL", "FCL", "FCSSOFT", "FIBERWEB", "FILATEX", "FINCABLES", "FINEORG", 
+            "FLEXITUFF", "FMNL", "FORCEMOT", "FSC", "GAEL", "GALAXYSURF", "GANECOS", "GANGAFORGE", 
+            "GARFIBRES", "GAYAPROJ", "GEECEE", "GEEKAYWIRE", "GENCON", "GENUSPAPER", "GENUSPOWER", 
+            "GEOJITFSL", "GESHIP", "GICHSGFIN", "GILLANDERS", "GILLETTE", "GINNIFILA", "GKWLIMITED", 
+            "GLENMARK", "GLOBALVECT", "GLOBE", "GLOBUSSPR", "GMBREW", "GMDCLTD", "GMMPFAUDLR", "GNA", 
+            "GOCLCORP", "GODHA", "GOKEX", "GOKUL", "GOLDIAM", "GOODYEAR", "GPTINFRA", "GREAVESCOT", 
+            "GREENPANEL", "GRINDWELL", "GRMOVER", "GROBTEA", "GRPLTD", "GRWRHITECH", "GSPL", 
+            "GTLINFRA", "GUJALKALI", "GUJAPOLLO", "GULFPETRO", "GULPOLY", "HARDWYN", "HATHWAY", 
+            "HATSUN", "HCC", "HCG", "HDFC", "HEALTHY", "HECPROJECT", "HEMIPROP", "HERCULES", 
+            "HESTERBIO", "HGINFRA", "HIL", "HINDMOTORS", "HINDWAREAP", "HINDZINC", "HISARMETAL", 
+            "HITECH", "HITECHCORP", "HITECHGEAR", "HLVLTD", "HMVL", "HNDFDS", "HOMEFIRST", "HOVS", 
+            "HSCL", "HUHTAMAKI", "IBREALEST", "ICICI500", "ICICIAUTO", "ICICIBANKN", "ICICIBANKP", 
+            "ICICICONSU", "ICICIPHARM", "ICICITECH", "IFBAGRO", "IFBIND", "IFCI", "IGARASHI", "IIFL", 
+            "IIFLWAM", "IMPAL", "IMPEXFERRO", "INCREDIBLE", "INDBANK", "INDIACEM", "INDOAMIN", 
+            "INDOBORAX", "INDORAMA", "INDOTECH", "INDRAMEDCO", "INDTERRAIN", "INEOSSTYRO", "INFIBEAM", 
+            "INFRABEES", "INGERRAND", "INOXWIND", "INSECTICID", "INTENTECH", "INTLCONV", "INVENTURE", 
+            "IOC", "IONEXCHANG", "IRB", "ISEC", "ISGEC", "ISMTLTD", "ITDC", "ITDCEM", "ITI", "IVC", 
+            "IVP", "IWEL", "IZMO", "JAGRAN", "JAGSNPHARM", "JAIBALAJI", "JAICORPLTD", "JAIPURKURT", 
+            "JAMNAAUTO", "JASH", "JAYAGROGN", "JAYBARMARU", "JAYNECOIND", "JAYSREETEA", "JBCHEPHARM", 
+            "JBFIND", "JBMA", "JCHAC", "JETFREIGHT", "JHS", "JINDALPHOT", "JINDALPOLY", "JISLDVREQS", 
+            "JKIL", "JKLAKSHMI", "JKTYRE", "JMA", "JMCPROJECT", "JMFINANCIL", "JOCIL", "JPASSOCIAT", 
+            "JPPOWER", "JSLHISAR", "JSWENERGY", "JTLINFRA", "JUBLINGREA", "JUBLPHARMA", "JUSTDIAL", 
+            "JYOTHYLAB", "KABRAEXTRU", "KAKATCEM", "KANANIIND", "KANSAINER", "KAUSHALYA", 
+            "KAVVERITEL", "KAYA", "KCP", "KCPSUGIND", "KDDL", "KEC", "KECL", "KELLTONTEC", 
+            "KESORAMIND", "KHADIM", "KHANDSE", "KILITCH", "KIMS", "KIRIINDUS", "KIRLOSBROS", 
+            "KIRLOSENG", "KIRLOSIND", "KITEX", "KKCL", "KMSUGAR", "KNRCON", "KOHINOOR", 
+            "KOKUYOCMLN", "KOLTEPATIL", "KOPRAN", "KOTHARIPET", "KOTHARIPRO", "KOVAI", "KPRMILL", 
+            "KRBL", "KREBSBIO", "KRIDHANINF", "KRISHANA", "KRITI", "KRITIKA", "KRSNAA", "KSB", 
+            "KSCL", "KSL", "KTKBANK", "LAGNAM", "LAMBODHARA", "LANCER", "LAOPALA", "LAXMIMACH", 
+            "LEMONTREE", "LGBBROSLTD", "LIBAS", "LIBERTSHOE", "LIKHITHA", "LINC", "LINCOLN", 
+            "LINDEINDIA", "LODHA", "LOVABLE", "LSIL", "LUMAXTECH", "LUXIND", "LXCHEM", "LYKALABS", 
+            "LYPSAGEMS", "MACPOWER", "MADHAV", "MADRASFERT", "MAGADSUGAR", "MAGNUM", "MAHASTEEL", 
+            "MAHESHWARI", "MAHINDCIE", "MAHKTECH", "MAHLIFE", "MAHLOG", "MAHSCOOTER", "MAHSEAMLES", 
+            "MALLCOM", "MALUPAPER", "MANAKALUCO", "MANAKSIA", "MANGCHEFER", "MANINDS", "MANINFRA", 
+            "MANORAMA", "MANORG", "MANUGRAPH", "MANYAVAR", "MAPMYINDIA", "MARALOVER", "MARATHON", 
+            "MARSHALL", "MATRIMONY", "MAXVIL", "MAYURUNIQ", "MAZDOCK", "MCL", "MEDPLUS", "MENONBE", 
+            "MEP", "METROBRAND", "MFL", "MGEL", "MHLXMIRU", "MHRIL", "MIDHANI", "MINDTECK", 
+            "MIRCELECTR", "MITTAL", "MMFL", "MMP", "MOGSEC", "MOIL", "MOKSH", "MOL", "MOLDTECH", 
+            "MOLDTKPAC", "MRO-TEK", "MSPL", "MSTCLTD", "MSUMI", "MTEDUCARE", "MUKANDLTD", "MUNJALAU", 
+            "MUNJALSHOW", "MURUDCERA", "MUTHOOTCAP", "NACLIND", "NAGREEKCAP", "NAGREEKEXP", "NAHARCAP", 
+            "NAHARINDUS", "NAHARPOLY", "NAHARSPING", "NATHBIOGEN", "NAVA", "NBIFIN", "NDGL", "NDL", 
+            "NECLIFE", "NELCO", "NEOGEN", "NEULANDLAB", "NFL", "NIBL", "NILKAMAL", "NIPPOBATRY", 
+            "NITCO", "NITINSPIN", "NITIRAJ", "NOIDATOLL", "NOVARTIND", "NRBBEARING", "NUCLEUS", "NUVOCO", 
+            "NXTDIGITAL", "NYKAA", "OAL", "OBCL", "OCCL", "OLECTRA", "OMAXAUTO", "OMAXE", "OMINFRAL", 
+            "OMKARCHEM", "ONELIFECAP", "ONEPOINT", "ONMOBILE", "ONWARDTEC", "OPTIEMUS", "ORBTEXP", 
+            "ORICONENT", "ORIENTABRA", "ORIENTBELL", "ORIENTELEC", "ORIENTHOT", "ORIENTLTD", 
+            "ORIENTPPR", "ORTINLAB", "PAISALO", "PALREDTEC", "PANACHE", "PANAMAPET", "PANSARI", "PAR", 
+            "PARADEEP", "PARAS", "PATELENG", "PATINTLOG", "PDMJEPAPER", "PFOCUS", "PGIL", "PILANIINVS", 
+            "PIONEEREMB", "PITTIENG", "PIXTRANS", "PNBGILTS", "POKARNA", "POLYMED", "POLYPLEX", 
+            "POWERINDIA", "PPAP", "PRAJIND", "PRAXIS", "PRECAM", "PRECOT", "PREMIERPOL", "PRICOLLTD", 
+            "PRITI", "PRITIKAUTO", "PRIVISCL", "PRUDENT", "PSB", "PSPPROJECT", "PTC", "PUNJABCHEM", "PVP", 
+            "QUICKHEAL", "RADAAN", "RADHIKAJWE", "RADIOCITY", "RAILTEL", "RAIN", "RAINBOW", "RAJESHEXPO", 
+            "RAJMET", "RAJRATAN", "RAJSREESUG", "RAJTV", "RALLIS", "RAMANEWS", "RAMAPHO", "RAMASTEEL", 
+            "RAMCOCEM", "RAMCOIND", "RAMCOSYS", "RAMKY", "RAMRAT", "RANASUG", "RANEENGINE", "RANEHOLDIN", 
+            "RATEGAIN", "RATNAMANI", "RAYMOND", "RBA", "RCF", "REDINGTON", "REFEX", "RELCHEMQ", "RELIGARE", 
+            "REMSONSIND", "RENUKA", "REPCOHOME", "REPL", "REPRO", "RESPONIND", "REVATHI", "RGL", "RHIM", 
+            "RICOAUTO", "RIIL", "RITES", "RKDL", "RKEC", "RKFORGE", "RML", "ROHLTD", "ROLEXRINGS", "ROLLT", 
+            "ROSSARI", "ROSSELLIND", "ROTO", "ROUTE", "RPGLIFE", "RPPINFRA", "RPPL", "RPSGVENT", 
+            "RSSOFTWARE", "RSWM", "RSYSTEMS", "RTNINDIA", "RTNPOWER", "RUBYMILLS", "RUCHIRA", "RUPA", 
+            "RUSHIL", "RVHL", "SABEVENTS", "SADBHIN", "SAGARDEEP", "SAGCEM", "SAKAR", "SAKHTISUG", 
+            "SAKSOFT", "SALASAR", "SALSTEEL", "SALZERELEC", "SANDESH", "SANDHAR", "SANGAMIND", "SANGHVIMOV", 
+            "SANGINITA", "SANSERA", "SAPPHIRE", "SARDAEN", "SAREGAMA", "SARLAPOLY", "SASKEN", "SASTASUNDR", 
+            "SATIA", "SATIN", "SBC", "SBCL", "SCAPDVR", "SCHAND", "SCHNEIDER", "SCI", "SDBL", "SEAMECLTD", 
+            "SECURKLOUD", "SELAN", "SEPC", "SEPOWER", "SEQUENT", "SESHAPAPER", "SETCO", "SETUINFRA", "SFL", 
+            "SGIL", "SGL", "SHAHALLOYS", "SHAILY", "SHAKTIPUMP", "SHALBY", "SHALPAINTS", "SHANKARA", "SHANTI", 
+            "SHANTIGEAR", "SHARDACROP", "SHARDAMOTR", "SHAREINDIA", "SHEMAROO", "SHILPAMED", "SHIVAMAUTO", 
+            "SHK", "SHOPERSTOP", "SHREDIGCEM", "SHREECEM", "SHRENIK", "SHREYANIND", "SHREYAS", "SHRIRAMCIT", 
+            "SHRIRAMPPS", "SHYAMCENT", "SHYAMMETL", "SIEMENS", "SIGACHI", "SIGIND", "SIKKO", "SILGO", 
+            "SILINV", "SILLYMONKS", "SIMBHALS", "SIMPLEXINF", "SINTERCOM", "SIRCA", "SIS", "SITINET", 
+            "SIYSIL", "SJS", "SKIPPER", "SMCGLOBAL", "SMLT", "SMSLIFE", "SMSPHARMA", "SNOWMAN", "SOFTTECH", 
+            "SOMANYCERA", "SOTL", "SPAL", "SPARC", "SPECIALITY", "SPENCERS", "SPIC", "SPICEJET", "SPLIL", 
+            "SPLPETRO", "SPMLINFRA", "SPORTKING", "SRHHYPOLTD", "STARPAPER", "STARTECK", "STCINDIA", "STEELCAS", 
+            "STEELCITY", "STEL", "STOVEKRAFT", "STYLAMIND", "SUBCAPCITY", "SUBEXLTD", "SUBROS", "SUDARSCHEM", 
+            "SUMEETINDS", "SUMMITSEC", "SUNCLAYLTD", "SUNDRMBRAK", "SUNDRMFAST", "SUNFLAG", "SUPRAJIT", 
+            "SURANASOL", "SURANAT_P", "SURYALAXMI", "SURYAROSNI", "SURYODAY", "SUTLEJTEX", "SUULD", "SUVEN", 
+            "SUVENPHAR", "SUVIDHAA", "SUZLON", "SWANENERGY", "SWSOLAR", "SYRMA", "TAJGVK", "TARAPUR", "TARC", 
+            "TARSONS", "TATACHEM", "TATACOFFEE", "TATASTEEL", "TCIDEVELOP", "TCIEXP", "TCNSBRANDS", 
+            "TCPLPACK", "TDPOWERSYS", "TECH", "TECHNOE", "TEJASNET", "TEMBO", "TERASOFT", "TEXRAIL", 
+            "TGBHOTELS", "THEINVEST", "THOMASCOOK", "TI", "TIDEWATER", "TIJARIA", "TIMESGTY", "TIMKEN", 
+            "TIPSINDLTD", "TIRUPATIFL", "TNPETRO", "TNPL", "TOKYOPLAST", "TOTAL", "TREJHARA", "TRF", 
+            "TRITURBINE", "TRIVENI", "TRU", "TVSELECT", "TVTODAY", "UCOBANK", "UDAICEMENT", "UFO", "UJJIVAN", 
+            "UJJIVANSFB", "UMAEXPORTS", "UMESLTD", "UNIENTER", "UNIINFO", "UNITEDPOLY", "UNIVASTU", 
+            "UNIVCABLES", "UTTAMSUGAR", "V2RETAIL", "VADILALIND", "VAIBHAVGBL", "VAISHALI", "VAKRANGEE", 
+            "VALIANTORG", "VARDMNPOLY", "VASCONEQ", "VENKEYS", "VERANDA", "VERTOZ", "VETO", "VIDHIING", 
+            "VIJIFIN", "VIKASLIFE", "VINDHYATEL", "VIPCLOTHNG", "VISASTEEL", "VISESHINFO", "WABAG", 
+            "WATERBASE", "WEALTH", "WEBELSOLAR", "WELCORP", "WELINV", "WELSPUNIND", "WENDT", "WESTLIFE", 
+            "WFL", "WHEELS", "WINDLAS", "WINDMACHIN", "WINPRO", "WOCKPHARMA", "WONDERLA", "WORTH", 
+            "WSTCSTPAPR", "XCHANGING", "XELPMOC", "YAARI", "YUKEN", "ZEELEARN", "ZENITHEXPO", "ZENITHSTL", 
+            "ZENTEC", "ZFCVINDIA", "ZODIAC", "ZODIACLOTH", "ZOTA", "ZUARI", "ZUARIIND", "ZYDUSWELL"
+        ]
+    },
+    "sectors": {
+        "IT": [
+            "TCS", "INFY", "HCLTECH", "WIPRO", "TECHM", "LTIM", "COFORGE", "MPHASIS",
+            "PERSISTENT", "OFSS", "CYIENT", "LTTS", "MINDTREE", "TATAELXSI", "KPITTECH",
+            "ZENSARTECH", "HAPPSTMNDS", "TANLA", "BSOFT", "SONATSOFTW", "INTELLECT",
+            "MASTEK", "NAUKRI", "AFFLE", "LATENTVIEW", "LTI"
+        ],
+        "BANKING": [
+            "HDFCBANK", "ICICIBANK", "SBIN", "KOTAKBANK", "AXISBANK", "INDUSINDBK",
+            "BANDHANBNK", "FEDERALBNK", "IDFCFIRSTB", "AUBANK", "PNB", "BANKBARODA",
+            "CANBK", "UNIONBANK", "IOB", "MAHABANK", "IDBI", "UCOBANK", "CENTRALBK",
+            "BANKINDIA", "PSB", "YESBANK", "RBLBANK", "J_KBANK", "KARURVYSYA", "CUB",
+            "CSBBANK", "DCBBANK", "SOUTHBANK", "DHANBANK"
+        ],
+        "FINANCE": [
+            "BAJFINANCE", "BAJAJFINSV", "CHOLAFIN", "SBICARD", "MUTHOOTFIN", "RECLTD",
+            "PFC", "HDFCAMC", "ABCAPITAL", "L_TFH", "LICHSGFIN", "M_MFIN", "MANAPPURAM",
+            "POONAWALLA", "SUNDARMFIN", "CREDITACC", "IBULHSGFIN", "CANFINHOME", "AAVAS",
+            "HOMEFIRST", "M&MFIN"
+        ],
+        "AUTO": [
+            "MARUTI", "TATAMOTORS", "BAJAJ-AUTO", "M_M", "EICHERMOT", "HEROMOTOCO",
+            "TVSMOTOR", "ASHOKLEY", "BHARATFORG", "BALKRISIND", "MOTHERSON", "BOSCHLTD",
+            "MRF", "APOLLOTYRE", "CEATLTD", "AMARAJABAT", "EXIDEIND", "ENDURANCE",
+            "SONACOMS", "TUBEINVEST", "TIINDIA", "UNOMINDA", "CRAFTMAN", "JAMNAAUTO",
+            "GABRIEL", "SARA"
+        ],
+        "PHARMA": [
+            "SUNPHARMA", "DIVISLAB", "DRREDDY", "CIPLA", "APOLLOHOSP", "BIOCON", "LUPIN",
+            "AUROPHARMA", "TORNTPHARM", "ALKEM", "ABBOTINDIA", "ZYDUSLIFE", "GLENMARK",
+            "LAURUSLABS", "IPCALAB", "SYNGENE", "GRANULES", "NATCOPHARM", "PFIZER",
+            "SANOFI", "JBCHEPHARM", "ERIS", "FDC", "CAPLIPOINT", "STARHEALTH", "NH",
+            "METROPOLIS", "LALPATHLAB", "FORTIS", "ASTERDM", "POLYMED"
+        ],
+        "FMCG": [
+            "HINDUNILVR", "ITC", "NESTLEIND", "BRITANNIA", "DABUR", "MARICO", "GODREJCP",
+            "TATACONSUM", "VBL", "UBL", "COLPAL", "PGHH", "BERGEPAINT", "KANSAINER",
+            "ASIANPAINT", "EMAMILTD", "RADICO", "UNITEDSPIRITS", "MCDOWELL-N",
+            "JYOTHYLAB", "VARROC", "CCL", "TASTYBITE", "BATAINDIA", "RELAXO", "PAGEIND",
+            "TITAN", "KALYANKJIL", "TRENT", "ABFRL", "VEDL", "WHIRLPOOL", "VOLTAS",
+            "HAVELLS", "CROMPTON", "BLUESTARCO", "AMBER", "DIXON"
+        ],
+        "ENERGY": [
+            "RELIANCE", "ONGC", "IOC", "BPCL", "NTPC", "POWERGRID", "GAIL", "ADANITRANS",
+            "ADANIGREEN", "TATAPOWER", "ADANIENT", "ATGL", "COALINDIA", "NHPC", "SJVN",
+            "TORNTPOWER", "JSWENERGY", "IEX", "IGL", "MGL", "GUJGASLTD", "PETRONET",
+            "HINDPETRO", "MRPL", "CHENNPETRO", "OIL", "DEEPINDS", "CONFIPET"
+        ],
+        "METALS": [
+            "TATASTEEL", "HINDALCO", "JSWSTEEL", "VEDL", "COALINDIA", "NMDC", "SAIL",
+            "JINDALSTEL", "NATIONALUM", "APLApollo", "RATNAMANI", "WELCORP", "JSL",
+            "JSLHISAR", "HINDCOPPER", "HINCZINC", "MOIL", "GPIL", "GODAWARI"
+        ],
+        "REALTY": [
+            "DLF", "GODREJPROP", "OBEROIRLTY", "PHOENIXLTD", "BRIGADE", "PRESTIGE",
+            "SOBHA", "IBREALEST", "SUNTECK", "MAHLIFE", "LODHA", "MACROTECH",
+            "PURAVANKARA", "ASHIANA", "KOLTEPATIL"
+        ],
+        "INFRA": [
+            "LT", "ADANIPORTS", "GRASIM", "ULTRACEMCO", "ACC", "AMBUJACEM", "SHREECEM",
+            "DALBHARAT", "RAMCOCEM", "JKCEMENT", "BIRLACORPN", "STARCEMENT", "IRB",
+            "GMRINFRA", "RVNL", "IRFC", "RITES", "RAILTEL", "IRCON", "PNCINFRA",
+            "KNRCON", "HG", "NCC", "NBCC", "ENGINEERSIN", "RIGHTS"
+        ]
+    },
+    "etfs": {
+        "gold_silver": [
+            "GOLDBEES", "GOLDSHARE", "KOTAKGOLD", "ICICIGOLD", "SETFGOLD", "SILVER", 
+            "SILVERBEES", "ICICISILVE", "HDFCSILVER", "DSPSILVETF"
+        ],
+        "index": [
+            "NIFTYBEES", "JUNIORBEES", "KOTAKNIFTY", "ICICINIFTY", "AXISNIFTY", "IVZINNIFTY", 
+            "SETFNIFBK", "KOTAKBKETF", "UTIBANKETF", "UTINIFTETF", "SBIETFIT", "SBIETFQLTY", 
+            "ICICINV20", "NV20BEES", "QNIFTY"
+        ],
+        "liquid": ["LIQUIDBEES", "LIQUIDETF", "ICICILIQ"],
+        "indices_etf": ["BANKBEES", "PSUBNKBEES", "ITBEES", "PHARMABEES", "INFRAI", "MOM50"],
+        "others": [
+            "CPSEETF", "BHARAT22", "MAFANG", "HDFCMFGETF", "MAMFGETF", "MOTILALOFS", "ICICIB22"
+        ]
+    }
+}
+
+# === Backtest Settings ===
+BACKTEST_SETTINGS = {
+    "initial_capital": 1_000_000,  # 10 Lakhs
+    "commission_pct": 0.0003,      # 0.03% per trade
+    "slippage_pct": 0.0001,        # 0.01% slippage
+    "position_size_pct": 0.10,    # 10% of capital per trade
+    "max_positions": 5,
+}
+
+# === Risk Management ===
+RISK_SETTINGS = {
+    "max_drawdown_pct": 0.10,     # 10% max drawdown
+    "stop_loss_pct": 0.02,        # 2% stop loss
+    "take_profit_pct": 0.04,      # 4% take profit
+    "trailing_stop_pct": 0.015,   # 1.5% trailing stop
+}
+
+# === Chart Settings ===
+CHART_SETTINGS = {
+    "default_theme": "plotly_dark",
+    "candlestick_colors": {
+        "up": "#26A69A",
+        "down": "#EF5350",
+    },
+    "volume_colors": {
+        "up": "rgba(38, 166, 154, 0.5)",
+        "down": "rgba(239, 83, 80, 0.5)",
+    },
+}
+
+# === Visualization Settings (for lightweight-charts-python) ===
+VISUALIZATION_SETTINGS = {
+    "show_chart": True,             # False for headless RL training
+    "default_bars": 500,            # Default visible bars
+    "max_bars": 10000,              # Maximum bars to load
+    "default_timeframe": "3min",    # Default candle timeframe
+    "available_timeframes": ["3min", "15min", "1H", "1D"],
+    "default_indicators": ["Volume"],
+    "theme": "dark",                # dark or light
+    "window_size": (1400, 900),     # Default window size
+}
+
+# === Chart Colors (TradingView Dark Theme) ===
+CHART_COLORS = {
+    "background": "#131722",
+    "text": "#d1d4dc",
+    "grid": "#1e222d",
+    "crosshair": "#758696",
+    "candle_up": "#26a69a",
+    "candle_down": "#ef5350",
+    "volume_up": "rgba(38, 166, 154, 0.5)",
+    "volume_down": "rgba(239, 83, 80, 0.5)",
+    "indicator_1": "#2962FF",       # Blue
+    "indicator_2": "#FF6D00",       # Orange
+    "indicator_3": "#AB47BC",       # Purple
+    "indicator_4": "#26A69A",       # Teal
+}
